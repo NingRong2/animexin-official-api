@@ -1,0 +1,14 @@
+services:
+  animexin-official-api:
+    build: .
+    container_name: animexin-official-api
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8084:8084"
+    env_file:
+      - .env
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+          cpus: "0.25"
